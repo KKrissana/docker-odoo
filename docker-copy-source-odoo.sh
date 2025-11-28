@@ -7,8 +7,8 @@
 
 
 # docker-copy-source-odoo.sh
-docker exec odoo-dev-v17 sh -c 'zip -r dist.zip /usr/lib/python3'
-docker cp odoo-dev-v17:/dist.zip ./dist.zip
+docker exec odoo-dev-v18 sh -c 'zip -r dist.zip /usr/lib/python3'
+docker cp odoo-dev-v18:/dist.zip ./dist.zip
 unzip dist.zip
 mv usr/lib/python3/dist-packages/odoo/ .
 mv usr/lib/python3/dist-packages ./venv

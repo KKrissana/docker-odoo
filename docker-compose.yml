@@ -1,30 +1,32 @@
 services:
-  odoo17:
-    image: odoo-dev:17
-    container_name: odoo-dev-v17
+  odoo18:
+    image: odoo-dev:18
+    container_name: odoo-dev-v18
     depends_on:
-      - postgres16
+      - postgres17
     ports:
       - "8069:8069"
       - "8888:8888"
+    #environment:
+    #  - PIP_BREAK_SYSTEM_PACKAGES=1
     volumes:
       - ./config:/etc/odoo
       - ./odoo-addons:/mnt/extra-addons
       - ./odoo:/usr/lib/python3/dist-packages/odoo # uncomment this if you want to mount odoo source code 
-      - odoo-v17-data:/var/lib/odoo
+      - odoo-v18-data:/var/lib/odoo
     entrypoint: /usr/bin/python3 -m debugpy --listen 0.0.0.0:8888 /usr/bin/odoo -c /etc/odoo/odoo.conf
     # entrypoint: /usr/bin/python3 -m debugpy --listen 0.0.0.0:8888 /usr/bin/odoo -c /etc/odoo/odoo.conf -d odoo -i base
   
-  postgres16:
-    image: postgres:16
-    container_name: postgres-v16
+  postgres17:
+    image: postgres:17
+    container_name: postgres-v17
     environment:
       - POSTGRES_DB=postgres
       - POSTGRES_PASSWORD=odoo
       - POSTGRES_USER=odoo
       - PGDATA=/var/lib/postgresql/data/pgdata
     volumes:
-      - postgres-v16-data:/var/lib/postgresql/data/pgdata
+      - postgres-v17-data:/var/lib/postgresql/data/pgdata
 volumes:
-  odoo-v17-data:
-  postgres-v16-data:
+  odoo-v18-data:
+  postgres-v17-data:

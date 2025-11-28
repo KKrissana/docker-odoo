@@ -16,7 +16,7 @@ Before proceeding, ensure you have the following installed:
 
 1. **Clone the Project**
    ```bash
-   git clone https://github.com/KKrissana/docker-odoo.git -b 17
+   git clone https://github.com/KKrissana/docker-odoo.git -b 18.0
    ```
 
 2. **Get Odoo Stubs**
@@ -28,17 +28,17 @@ Before proceeding, ensure you have the following installed:
 3. **Build Docker Image**
    Build the Odoo development image:
    ```bash
-   docker build -t odoo-dev:17 .
+   docker build -t odoo-dev:18 .
    ```
 
 4. **Start Docker Compose**
-   Launch Odoo 17 and PostgreSQL 16 containers:
+   Launch Odoo 18 and PostgreSQL 16 containers:
    ```bash
    docker compose up -d
    ```
 
 5. **Add Your Addons**
-   Place your addons in the `odoo-addons` folder and restart the Docker stack (`docker compose restart odoo17`) using docker extension vscode.
+   Place your addons in the `odoo-addons` folder and restart the Docker stack (`docker compose restart odoo18`) using docker extension vscode.
 
 6. **Debugging**
    - Set breakpoints in your source code within VSCode.

@@ -1,2 +1,2 @@
-debugpy
-pydevd-odoo
+# debugpy
+#pydevd-odoo
